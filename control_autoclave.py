@@ -1,39 +1,42 @@
 
 # CONTROL DEL AUTOCLAVE - TAREA 2
 
-# INICIALIZACION DE VARIABLES
-sistema_activo = True
-temperatura = 110
-
-# LIMITE DE CICLOS
 CICLOS = 4
-ciclo = 0
+TEMPERATURA_INICIAL = 110
 
-# BUCLE PRINCIPAL
-while sistema_activo and ciclo < CICLOS:
 
-    # SIMULACION DE FALLA: SUPERACION DE UMBRAL CRITICO
-    if ciclo == 3:
-        temperatura = 135
+def ejecutar_autoclave():
+    """Simula el control de temperatura del autoclave."""
+    sistema_activo = True
+    temperatura = TEMPERATURA_INICIAL
+    ciclo = 0
 
-    print(f"Ciclo {ciclo:2d} Temperatura actual: {temperatura} °C")
+    while sistema_activo and ciclo < CICLOS:
+        if ciclo == 3:
+            temperatura = 135
 
-    # EVALUACION Y CONDICIONES
-    if temperatura > 130:
-        print("ALERTA CRÍTICA: Parada de emergencia")
-        print("Umbral crítico, temperatura superior a 130 °C")
-        sistema_activo = False
+        print(
+            f"Ciclo {ciclo:2d} "
+            f"Temperatura actual: {temperatura} °C"
+        )
 
-    elif temperatura < 115:
-        print("Estado: Calentando autoclave")
-        temperatura += 2
+        if temperatura > 130:
+            print("ALERTA CRITICA: Parada de emergencia")
+            print("Temperatura superior a 130 °C")
+            sistema_activo = False
 
-    elif 115 <= temperatura <= 121:
-        print("Estado: Fase estable de esterilización")
-        temperatura += 1
+        elif temperatura < 115:
+            print("Estado: Calentando autoclave")
+            temperatura += 2
 
-    else:
-        print("Estado: Enfriamiento activo")
-        temperatura -= 3
+        elif 115 <= temperatura <= 121:
+            print("Estado: Fase estable de esterilizacion")
+            temperatura += 1
 
-    ciclo += 1
+        else:
+            print("Estado: Enfriamiento activo")
+            temperatura -= 3
+
+        ciclo += 1
+
+    print("\nControl del autoclave finalizado.")
